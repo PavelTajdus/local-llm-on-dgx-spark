@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash, 2× DGX Spark: launch outline
 
-This is an outline of how we run it, not a turnkey script. It follows the community recipe
+This is how we launched it in our tests, not a turnkey script. It follows the community recipe
 [sudoingX/dgx-spark-deepseek-v41](https://github.com/sudoingX/dgx-spark-deepseek-v41) (commit `cc59c36`) with the
 prebuilt image from [HeNryous/deepseek-v41-1017-dgx-spark](https://github.com/HeNryous/deepseek-v41-1017-dgx-spark).
 Below is the launch we used for the 12-sequence profile; the fork's environment switches are listed in full. They

@@ -7,18 +7,13 @@
 - Decode speed is bound by memory bandwidth, so **MoE models with few active parameters** (3–4B active) are the sweet
   spot for one Spark. Dense 30B-class models work but are much slower per user.
 
-## Setup A: one Spark, ~35B MoE model + retrieval models (measured example)
+## Setup A: one Spark, ~35B MoE model
 
-| Component | Configured budget | Observed |
-|---|---|---|
-| Qwen 4 35B A3B FP8, vLLM, 262k context, 8 sequences, FP8 KV cache | `--gpu-memory-utilization 0.78` | – |
-| Embedding model (pplx-embed-v1 0.6B, small custom server) | 6 GiB allocator cap | 2.2–2.8 GiB CUDA, ~4.5 GiB total RAM |
-| Reranker (bge-reranker-v2-m3, vLLM pooling runner) | `--gpu-memory-utilization 0.05` (~6 GiB) | – |
-| Host after everything started | – | ~21 GiB `MemAvailable` |
+- Qwen 4 35B A3B FP8, vLLM, 262k context, 8 sequences, FP8 KV cache, `--gpu-memory-utilization 0.78`.
 
 Lessons:
-- `--gpu-memory-utilization` is a per-instance budget on shared physical memory. Start the small models first and
-  check `MemAvailable` under load before raising the LLM's budget.
+- `--gpu-memory-utilization` is a per-instance budget on shared physical memory (CPU and GPU share the same 128 GB).
+  Check `MemAvailable` under load before raising it, especially if anything else runs on the machine.
 - With MTP speculative decoding, utilization 0.68 was not enough KV cache for a 262k context; 0.78 was.
 - `--oom-score-adj 900` on the LLM container makes the kernel prefer it as an OOM victim. It does not prevent host-wide
   memory pressure.

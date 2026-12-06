@@ -1,11 +1,11 @@
 # Qwen 4 35B A3B on one DGX Spark
 
-Our fast default model for chat and everyday office tasks. Tuned in December 2026.
+A fast ~35B MoE model (3B active) for chat and simpler office tasks. Tuned in December 2026.
 
 - Checkpoint: `Qwen/Qwen4-35B-A3B-FP8` (revision `4d35041`); also tested `RadixArk/Qwen4-35B-A3B-NVFP4` (`7d83fac`).
 - Engine: stock vLLM image `vllm/vllm-openai@sha256:63a160da…` (the `qwen4` tag at the time). No third-party patches
   in the final setup.
-- Context 262,144 tokens, 8 sequences, GPU memory utilization 0.78, with an embedding model and a reranker on the same Spark.
+- Context 262,144 tokens, 8 sequences, GPU memory utilization 0.78.
 
 ## Result
 

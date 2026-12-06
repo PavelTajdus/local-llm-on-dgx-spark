@@ -33,7 +33,7 @@ measure any extra effect of our quantization. Sampling changes did not remove it
 On a separate amount-extraction test (136 Czech/Slovak tasks, strict match) DeepSeek scored 71.3–74.3 % across the
 sampling variants.
 
-## Serving profile
+## Recommended profile
 
 | Setting | Value |
 |---|---|

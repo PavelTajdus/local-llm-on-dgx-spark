@@ -1,9 +1,9 @@
 # Local LLMs on NVIDIA DGX Spark: tests and tuning notes
 
-Can a desk-sized box run an AI assistant good enough for everyday office work, with no data leaving the building?
-That is the question behind these notes. From September to December 2026 we ran open-weight LLMs on one and two
-NVIDIA DGX Spark machines for a small group of users: chat, writing and checking documents, working with spreadsheets,
-searching internal files (RAG) and coding agents, mostly in Czech and Slovak.
+Can a desk-sized box run an LLM good enough for everyday office work, with no data leaving the building? That is
+the question behind these notes. From September to December 2026 we tested open-weight LLMs on one and two NVIDIA
+DGX Spark machines on office-type tasks (chat, writing and checking documents, spreadsheets, coding agents), mostly
+in Czech and Slovak.
 
 Along the way we tested more than fifteen models, tuned the most promising ones and measured them with our own speed
 benchmarks and an 80-task quality suite. This repository collects what we learned:
@@ -22,10 +22,10 @@ data points, not guarantees. Corrections and your own measurements are welcome a
 
 ## Hardware in short
 
-| Setup | What runs there |
+| Setup | What we tested there |
 |---|---|
-| 1× DGX Spark (GB10, 128 GB unified memory) | one ~35B MoE model (3B active) plus a small embedding model and a reranker |
-| 2× DGX Spark, linked directly with 200 Gb/s RoCE, tensor parallel 2 | one large MoE model (DeepSeek V4.1 Flash) |
+| 1× DGX Spark (GB10, 128 GB unified memory) | ~35B MoE models (3–4B active) and dense models around 30B |
+| 2× DGX Spark, linked directly with 200 Gb/s RoCE, tensor parallel 2 | large MoE models (DeepSeek V4.1 Flash, GLM 5.3 Flash) |
 
 Details, memory budgets and gotchas: [hardware.md](hardware.md).
 
