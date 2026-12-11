@@ -69,11 +69,19 @@ Short version:
 - **On one Spark, Gemma 4 31B and Qwen 3.8 Flash Next led; Qwen 4 35B A3B, Inkling 2 Mini and Qwen 3.6 were
   roughly 14–20 points further behind.** Qwen 4 35B A3B is still a good fast model for simple tasks: it is quick and handled our
   tool-call checks reliably.
+- **A fine-tune with shorter thinking made it faster at the same quality.** ThinkingCap Qwen 4 35B A3B in NVFP4
+  matched the tuned Qwen 4 FP8 within about ±3 points over three full suite runs each (Q 39.3 vs 40.7, difference not
+  significant) and needed about 40 % less time per task. Going from FP8 to NVFP4 weights did not cost measurable
+  quality here.
+- **Run the suite more than once.** A single run per model suggested a 3-point gap and a weakness on file tasks;
+  three runs under identical conditions showed neither.
 - **Tuning matters a lot.** In our quality gate (thinking low) Qwen 4 35B A3B went from 32 to 63 tok/s for one user and
   from 134 to 242 tok/s total at eight users, using only stock vLLM options, without hurting our language and tool checks.
 
 ## Models
 
+- [ThinkingCap Qwen 4 35B A3B NVFP4](models/thinkingcap-qwen4-35b-a3b.md): 1 Spark, fine-tune with shorter thinking;
+  same quality as tuned Qwen 4 in a three-run A/B, about 40 % less time per task. Our current fast model.
 - [Qwen 4 35B A3B](models/qwen4-35b-a3b.md): 1 Spark, full speed tuning (MTP, FP8 draft head, MoE backends, NVFP4, DFlash2).
 - [DeepSeek V4.1 Flash](models/deepseek-v4.1-flash.md): 2 Sparks, tensor parallel, long context, mixed chat and agent load.
 
@@ -85,7 +93,7 @@ More model pages (Qwen 3.6, Qwen 3.8 Flash Next, Gemma 4, Inkling 2 Mini, GLM 5.
 hardware.md            setups, memory budgets, gotchas
 methodology.md         how we measure speed and quality
 models/                one page per model: what we tried, what helped, recommended settings
-recipes/               launch script (Qwen 4) and launch outline (DeepSeek, two nodes)
+recipes/               launch scripts (ThinkingCap NVFP4, Qwen 4 FP8) and launch outline (DeepSeek, two nodes)
 bench/                 small stdlib-only benchmark script
 results/               summary tables
 ```

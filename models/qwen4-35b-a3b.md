@@ -2,6 +2,10 @@
 
 A fast ~35B MoE model (3B active) for chat and simpler office tasks. Tuned in December 2026.
 
+> Update: we now run the ThinkingCap fine-tune of this model in NVFP4 instead
+> ([thinkingcap-qwen4-35b-a3b.md](thinkingcap-qwen4-35b-a3b.md)): same quality on our suite, about 40 % less time
+> per task.
+
 - Checkpoint: `Qwen/Qwen4-35B-A3B-FP8` (revision `4d35041`); also tested `RadixArk/Qwen4-35B-A3B-NVFP4` (`7d83fac`).
 - Engine: stock vLLM image `vllm/vllm-openai@sha256:63a160da…` (the `qwen4` tag at the time). No third-party patches
   in the final setup.
@@ -22,7 +26,8 @@ About 2× faster for one user and 1.8× the total throughput at eight users. The
 (26 → 29 of 36 answers without foreign-script characters: 12 prompts × 3 thinking settings; single runs, so not a
 proven improvement), tool
 checks stayed 8/8.
-The 80-task quality suite was run on the untuned engine and was not repeated after tuning.
+The 80-task quality suite was first run on the untuned engine; a later run of the tuned engine (three runs) gave the
+same picture (Q 40.7 vs 42.4 for the single untuned run, within run-to-run variation).
 
 After deployment, a smoke check with the quick benchmark (thinking off, see below) showed 62–69 tok/s for one user and
 215 tok/s total (28 per stream) at eight users.
@@ -85,6 +90,12 @@ memory budget):
 | **NVFP4 checkpoint** | about 21 % faster for one user and 28 % more total throughput at 8 users, but one Slovak answer contained Arabic-script, CJK and Cyrillic garbage and the language gate dropped to 25/36. We stayed on FP8 |
 
 If your users write mostly English or code, NVFP4 and DFlash2 are worth trying; for Czech/Slovak they were not.
+
+## Updated MTP weights (revision 96ea0a8)
+
+A later upload of the checkpoint with updated MTP weights was slower for us: with MTP 1, draft acceptance fell from
+77 % to 69 % on our Czech/Slovak prompts and total throughput at 8 users from 212 to 200–205 tok/s; MTP 2 and 3
+were slower still at 8 users. Language and tool checks did not change beyond noise. We stayed on `4d35041`.
 
 ## Thinking control
 

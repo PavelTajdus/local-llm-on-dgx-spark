@@ -90,6 +90,20 @@ Common to all: the suite's own task system prompt and a text-based tool protocol
 | Ornith 1.5, Granite 4.2 30B/8B, Laguna S 2.1 | vLLM, NVFP4 | model default or low; Laguna with thinking on | 8 |
 | K2 Horizon 32B | vLLM, 64k context | model default; multi-turn tasks failed (see above) | 8 |
 
-The Qwen 4 score was measured on the untuned engine. After speed tuning we re-checked only language and tool
-calling with a separate gate (see [../models/qwen4-35b-a3b.md](../models/qwen4-35b-a3b.md)); we did not re-run the
-80-task suite.
+The Qwen 4 score in the main table was measured on the untuned engine. The tuned engine was measured later in the
+A/B below (Q 40.7 over three runs, versus 42.4 for the single untuned run).
+
+## Like-for-like A/B: ThinkingCap NVFP4 vs tuned Qwen 4 FP8 (December 2026)
+
+Both on one Spark in one session, each with its tuned production flags, same vLLM image and settings as above
+(`reasoning_effort` low, 8 parallel requests), three full runs per model with different seeds, same judges and
+reference. Per-task scores averaged over the runs; paired difference with a 95 % bootstrap over tasks.
+
+| Model | Q | Δ vs Qwen 4 (95% CI) | Median time per task |
+|---|---:|---:|---:|
+| Qwen 4 35B A3B FP8, tuned | 40.7 | – | 72 s |
+| ThinkingCap Qwen 4 35B A3B NVFP4, tuned | 39.3 | −1.4 [−3.5, +0.7] | 42 s |
+
+Single-run Q of the same model varied by about 1 point (Qwen 4: 40.3 / 40.6 / 41.2), and per-category numbers
+from one run varied much more (files category: 16 / 31 / 31). One run per model is not enough to compare two close
+models; see [../models/thinkingcap-qwen4-35b-a3b.md](../models/thinkingcap-qwen4-35b-a3b.md) for details.
